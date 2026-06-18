@@ -98,9 +98,8 @@ export default function Home() {
 
         .card { display:flex; align-items:center; gap:52px; }
         @media (max-width: 640px) {
-          .card { flex-direction:column; gap:28px; padding:32px 24px !important; }
-          .card .photo-wrap { width:100%; }
-          .polaroid-img { width:100% !important; height:260px !important; }
+          .card { flex-direction:column; gap:28px; padding:32px 20px !important; }
+          .card .photo-wrap { align-items:center; }
         }
       `}</style>
 
@@ -136,7 +135,7 @@ export default function Home() {
               boxShadow:"0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)",
               position:"relative",
             }}>
-              <div className="polaroid-img" style={{
+              <div style={{
                 width:230, height:270, position:"relative", overflow:"hidden", borderRadius:2,
                 opacity: fade ? 1 : 0,
                 transform: fade ? "scale(1)" : "scale(0.98)",
