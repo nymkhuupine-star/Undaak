@@ -95,6 +95,13 @@ export default function Home() {
         .fadein { animation: fadeUp 1s ease both; }
         .fadein2 { animation: fadeUp 1s ease 0.2s both; }
         .fadein3 { animation: fadeUp 1s ease 0.4s both; }
+
+        .card { display:flex; align-items:center; gap:52px; }
+        @media (max-width: 640px) {
+          .card { flex-direction:column; gap:28px; padding:32px 24px !important; }
+          .card .photo-wrap { width:100%; }
+          .polaroid-img { width:100% !important; height:260px !important; }
+        }
       `}</style>
 
       {/* Background */}
@@ -109,7 +116,7 @@ export default function Home() {
         <canvas ref={petalRef} style={{ position:"fixed", top:0, left:0, pointerEvents:"none", zIndex:0 }} />
 
         {/* Card */}
-        <div className="fadein" style={{
+        <div className="fadein card" style={{
           position:"relative", zIndex:1,
           maxWidth:820, width:"100%",
           background:"rgba(255,255,255,0.75)",
@@ -118,7 +125,6 @@ export default function Home() {
           border:"1px solid rgba(255,182,193,0.35)",
           boxShadow:"0 20px 80px rgba(200,100,120,0.1), 0 4px 20px rgba(0,0,0,0.06)",
           padding:"52px 48px",
-          display:"flex", alignItems:"center", gap:52,
         }}>
 
           {/* LEFT — photo polaroid style */}
@@ -130,7 +136,7 @@ export default function Home() {
               boxShadow:"0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)",
               position:"relative",
             }}>
-              <div style={{
+              <div className="polaroid-img" style={{
                 width:230, height:270, position:"relative", overflow:"hidden", borderRadius:2,
                 opacity: fade ? 1 : 0,
                 transform: fade ? "scale(1)" : "scale(0.98)",
